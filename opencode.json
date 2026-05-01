@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "server": {
+    "port": 4096,
+    "hostname": "127.0.0.1",
+    "cors": [
+      "http://localhost:5173",
+      "http://localhost:3000"
+    ]
+  }
+}

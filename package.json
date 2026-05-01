@@ -1,0 +1,26 @@
+{
+  "name": "compilla.ai-back-2",
+  "version": "1.0.0",
+  "description": "Vibecoding platform scaffold powered by OpenCode.",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:api",
+    "dev:api": "npm run dev --workspace @compilla/api",
+    "dev:web": "node scripts/npm-prefix.mjs frontend run dev",
+    "opencode": "node scripts/run-opencode.mjs",
+    "opencode:serve": "node scripts/run-opencode.mjs serve --port 4096 --hostname 127.0.0.1 --cors http://localhost:5173",
+    "opencode:web": "node scripts/run-opencode.mjs web",
+    "opencode:web:local": "node scripts/run-opencode.mjs web --port 4096",
+    "opencode:web:network": "node scripts/run-opencode.mjs web --hostname 0.0.0.0 --port 4096",
+    "typecheck": "npm run typecheck --workspaces --if-present && node scripts/npm-prefix.mjs frontend run typecheck",
+    "build": "npm run build --workspaces --if-present && node scripts/npm-prefix.mjs frontend run build"
+  },
+  "devDependencies": {
+    "opencode-ai": "latest",
+    "typescript": "^5.9.0"
+  }
+}

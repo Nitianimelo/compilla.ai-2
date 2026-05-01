@@ -1,0 +1,78 @@
+:root {
+  color: #17110b;
+  background: #efe8dc;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 48px;
+  background:
+    radial-gradient(circle at 15% 10%, #f7c873 0, transparent 28%),
+    linear-gradient(135deg, #f8f2e8 0%, #d8c9b2 100%);
+}
+
+.panel {
+  max-width: 880px;
+  padding: 48px;
+  border: 1px solid rgba(23, 17, 11, 0.16);
+  border-radius: 28px;
+  background: rgba(255, 252, 246, 0.74);
+  box-shadow: 0 24px 70px rgba(53, 38, 20, 0.18);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+
+h2 {
+  margin: 0 0 12px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+article {
+  padding: 24px;
+  border-radius: 22px;
+  background: #17110b;
+  color: #fff8ed;
+}
+
+@media (max-width: 800px) {
+  .shell {
+    padding: 24px;
+  }
+
+  .panel {
+    padding: 28px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
