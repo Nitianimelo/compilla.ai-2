@@ -26,8 +26,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ChatInput } from "@/components/chat/ChatInput";
+import { GithubProjectButton } from "@/components/github/GithubProjectButton";
 import { cancelChat, streamChat } from "@/services/vibeSSE";
-import { fetchFileTree, uploadProjectFile } from "@/services/vibeApi";
+import { fetchFileTree, fetchProject, uploadProjectFile } from "@/services/vibeApi";
 import { useVibeStore, type AgentPart, type AgentRun, type ToolState } from "@/stores/vibeStore";
 import { format, t } from "@/i18n";
 
@@ -67,9 +68,25 @@ export function ChatPanel({ projectId, conversationId, initialMessage }: ChatPan
   const initialSentRef = useRef(false);
   const abortRef = useRef<AbortController | null>(null);
 
+  const [projectName, setProjectName] = useState<string>("");
+
   useEffect(() => {
     useVibeStore.getState().setActiveConversation(conversationId);
   }, [conversationId]);
+
+  useEffect(() => {
+    let active = true;
+    fetchProject(projectId)
+      .then((project) => {
+        if (active) setProjectName(project.name || "Project");
+      })
+      .catch(() => {
+        if (active) setProjectName("Project");
+      });
+    return () => {
+      active = false;
+    };
+  }, [projectId]);
 
   useEffect(() => {
     if (!initialMessage?.trim() || initialSentRef.current) return;
@@ -170,9 +187,10 @@ export function ChatPanel({ projectId, conversationId, initialMessage }: ChatPan
     <section className="grid h-full min-h-0 grid-rows-[40px_minmax(0,1fr)_auto] bg-surface0">
       <header className="flex items-center gap-3 px-4">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[11px] font-medium text-muted">Chat</div>
+          <div className="truncate text-[11px] font-medium text-muted">{projectName || "Chat"}</div>
         </div>
         <StatusBadge isStreaming={isStreaming} lastRun={runs[runs.length - 1]} />
+        <GithubProjectButton projectId={projectId} projectName={projectName || projectId} variant="header" />
       </header>
 
       <div className="min-h-0 overflow-y-auto px-4 py-4 scroll-smooth">
@@ -185,7 +203,15 @@ export function ChatPanel({ projectId, conversationId, initialMessage }: ChatPan
         </div>
       </div>
 
-      <ChatInput onSend={send} onUploadFiles={uploadFiles} onStop={stopAgent} isRunning={isStreaming} disabled={false} />
+      <ChatInput
+        projectId={projectId}
+        projectName={projectName || projectId}
+        onSend={send}
+        onUploadFiles={uploadFiles}
+        onStop={stopAgent}
+        isRunning={isStreaming}
+        disabled={false}
+      />
     </section>
   );
 }

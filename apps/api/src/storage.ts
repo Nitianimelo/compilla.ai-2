@@ -5,6 +5,18 @@ import { dataDir, safeJoin, uploadsDirName, workspaceRoot } from "./paths.js"
 import { LANDING_TEMPLATES } from "./templates.js"
 import type { GithubConnection } from "./github/storage.js"
 
+export type GithubProjectLink = {
+  installation_id: number
+  owner: string
+  repo: string
+  full_name: string
+  default_branch: string
+  branch: string
+  last_pushed_sha?: string
+  last_pushed_at?: string
+  linked_at: string
+}
+
 export type ProjectRecord = {
   id: string
   name: string
@@ -13,6 +25,7 @@ export type ProjectRecord = {
   path: string
   updated_at: string
   created_at: string
+  github?: GithubProjectLink
 }
 
 export type ConversationRecord = {
@@ -137,6 +150,37 @@ export async function getProject(projectId: string) {
   const project = db.projects.find((item) => item.id === projectId)
   if (!project) throw new Error("Project not found.")
   return project
+}
+
+export async function setProjectGithubLink(projectId: string, link: GithubProjectLink) {
+  const db = await readDb()
+  db.projects = db.projects.map((item) =>
+    item.id === projectId ? { ...item, github: link, updated_at: new Date().toISOString() } : item,
+  )
+  await writeDb(db)
+}
+
+export async function clearProjectGithubLink(projectId: string) {
+  const db = await readDb()
+  db.projects = db.projects.map((item) => {
+    if (item.id !== projectId) return item
+    const { github: _ignored, ...rest } = item
+    return { ...rest, updated_at: new Date().toISOString() }
+  })
+  await writeDb(db)
+}
+
+export async function updateProjectGithubLink(projectId: string, patch: Partial<GithubProjectLink>) {
+  const db = await readDb()
+  db.projects = db.projects.map((item) => {
+    if (item.id !== projectId || !item.github) return item
+    return {
+      ...item,
+      github: { ...item.github, ...patch },
+      updated_at: new Date().toISOString(),
+    }
+  })
+  await writeDb(db)
 }
 
 export async function getConversation(conversationId: string) {

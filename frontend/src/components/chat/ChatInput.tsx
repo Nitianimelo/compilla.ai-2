@@ -1,8 +1,11 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import { FileUp, Loader2, Send, Square } from "lucide-react";
+import { GithubProjectButton } from "@/components/github/GithubProjectButton";
 import { t } from "@/i18n";
 
 type ChatInputProps = {
+  projectId?: string;
+  projectName?: string;
   onSend: (message: string) => void;
   onUploadFiles?: (files: File[]) => Promise<void>;
   onStop?: () => void;
@@ -10,7 +13,15 @@ type ChatInputProps = {
   disabled?: boolean;
 };
 
-export function ChatInput({ onSend, onUploadFiles, onStop, isRunning, disabled }: ChatInputProps) {
+export function ChatInput({
+  projectId,
+  projectName,
+  onSend,
+  onUploadFiles,
+  onStop,
+  isRunning,
+  disabled,
+}: ChatInputProps) {
   const [value, setValue] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -70,6 +81,15 @@ export function ChatInput({ onSend, onUploadFiles, onStop, isRunning, disabled }
               onChange={(event) => void uploadFiles(event.currentTarget.files)}
             />
           </label>
+          {projectId && (
+            <div className="shrink-0 self-center">
+              <GithubProjectButton
+                projectId={projectId}
+                projectName={projectName || projectId}
+                variant="compact"
+              />
+            </div>
+          )}
           <textarea
             ref={ref}
             rows={1}

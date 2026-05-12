@@ -1,6 +1,13 @@
 import { create } from "zustand";
+import type { GithubConnectionPublic, GithubProjectLink } from "@/services/githubApi";
 
-export type Project = { id: string; name: string; template: string; updated_at?: string };
+export type Project = {
+  id: string;
+  name: string;
+  template: string;
+  updated_at?: string;
+  github?: GithubProjectLink;
+};
 export type FileNode = { path: string; type: string; size: number };
 
 export type ToolState = "pending" | "running" | "completed" | "error";
@@ -52,6 +59,10 @@ type VibeState = {
   openFile: { path: string; content: string; dirty: boolean } | null;
   runs: Record<string, AgentRun[]>;
   isStreaming: boolean;
+  githubConnection: GithubConnectionPublic | null;
+  projectGithubLinks: Record<string, GithubProjectLink | null>;
+  setGithubConnection: (connection: GithubConnectionPublic | null) => void;
+  setProjectGithubLink: (projectId: string, link: GithubProjectLink | null) => void;
   setActiveProject: (projectId: string | null) => void;
   setActiveConversation: (conversationId: string | null) => void;
   setProjects: (projects: Project[]) => void;
@@ -91,6 +102,13 @@ export const useVibeStore = create<VibeState>((set) => ({
   openFile: null,
   runs: {},
   isStreaming: false,
+  githubConnection: null,
+  projectGithubLinks: {},
+  setGithubConnection: (connection) => set({ githubConnection: connection }),
+  setProjectGithubLink: (projectId, link) =>
+    set((state) => ({
+      projectGithubLinks: { ...state.projectGithubLinks, [projectId]: link },
+    })),
   setActiveProject: (projectId) => set({ activeProjectId: projectId }),
   setActiveConversation: (conversationId) => set({ activeConversationId: conversationId }),
   setProjects: (projects) => set({ projects }),

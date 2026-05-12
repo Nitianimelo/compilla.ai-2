@@ -12,6 +12,8 @@ import {
   type OpenRouterModel,
   type OpenRouterStatus,
 } from "@/services/adminApi";
+import { ConnectGithubCard } from "@/components/github/ConnectGithubCard";
+import { GithubIcon } from "@/components/github/GithubIcon";
 
 const defaultModel = "anthropic/claude-sonnet-4.5";
 
@@ -216,8 +218,23 @@ export function SettingsPage() {
       <div className="mx-auto max-w-5xl px-8 py-8">
         <div className="mb-6">
           <p className="text-sm font-medium text-tertiary">Settings</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight">OpenRouter</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-secondary">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight">Integrations</h1>
+        </div>
+
+        <section className="mb-6">
+          <div className="mb-3 flex items-center gap-2">
+            <GithubIcon className="h-4 w-4 text-secondary" />
+            <h2 className="text-sm font-semibold tracking-tight text-text">GitHub</h2>
+          </div>
+          <p className="mb-3 max-w-2xl text-xs leading-5 text-secondary">
+            Connect your GitHub account to import repos as Compilla projects, push commits, and open pull requests.
+          </p>
+          <ConnectGithubCard />
+        </section>
+
+        <div className="mb-6">
+          <h2 className="text-sm font-semibold tracking-tight text-text">OpenRouter</h2>
+          <p className="mt-2 max-w-2xl text-xs leading-5 text-secondary">
             Cole a chave, valide a conexao, escolha o modelo e salve. A chave fica somente no backend local e nunca e
             enviada em SSE ou logs de execucao.
           </p>

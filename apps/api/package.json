@@ -12,10 +12,12 @@
   "dependencies": {
     "@compilla/shared": "file:../../packages/shared",
     "@opencode-ai/sdk": "latest",
+    "adm-zip": "^0.5.17",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
     "@types/express": "^5.0.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.0.0",
